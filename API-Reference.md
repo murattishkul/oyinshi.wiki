@@ -9,7 +9,7 @@
 - `update` (object) - Telegram Update объект
 
 **Пример:**
-\`\`\`javascript
+```javascript
 {
   "update_id": 123456789,
   "message": {
@@ -19,12 +19,12 @@
     "text": "/start"
   }
 }
-\`\`\`
+```
 
 ## Database Schema
 
 ### Admin
-\`\`\`prisma
+```prisma
 model Admin {
   id         Int      @id @default(autoincrement())
   telegramId String   @unique
@@ -34,10 +34,10 @@ model Admin {
   createdAt  DateTime @default(now())
   games      Game[]
 }
-\`\`\`
+```
 
 ### Game
-\`\`\`prisma
+```prisma
 model Game {
   id           Int           @id @default(autoincrement())
   adminId      Int
@@ -49,4 +49,4 @@ model Game {
   participants Participant[]
   admin        Admin         @relation(fields: [adminId], references: [id])
 }
-\`\`\`
+```
